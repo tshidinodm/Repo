@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Browse Leslally Decor and Events Management event decor and celebrations.">
+<title>Gallery | Leslally Decor and Events Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">Leslally<small>DECOR</small></a>
+    <nav class="navlinks">
+      <a class="" href="index.html">HOME</a>
+      <a class="" href="about.html">ABOUT US</a>
+      <a class="" href="services.html">SERVICES</a>
+      <a class="active" href="gallery.html">GALLERY</a>
+      <a class="" href="contact.html">CONTACT</a>
+    </nav>
+    <a class="btn" href="contact.html">GET A QUOTE</a>
+    <button class="mobile" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="page-hero"><div class="container"><div class="eyebrow">GALLERY</div><h1>Our Work</h1><p>Browse our celebrations and decor creations. The gallery can be updated by the owner from the gallery manager.</p></div></section>
+<section class="gallery-section">
+ <div class="container">
+  <div id="filters" class="filters"></div>
+  <div id="galleryGrid" class="gallery"></div>
+ </div>
+</section>
+<section class="admin">
+ <div class="container">
+  <div class="section-head"><div class="eyebrow">OWNER AREA</div><h2>Gallery Manager</h2><p>Press <strong>Ctrl + Shift + L</strong> to open the owner gallery manager.</p></div>
+  <div class="admin-panel" id="adminPanel" style="display:none">
+   <form id="uploadForm" class="admin-grid">
+    <div><label>Photos</label><input id="photos" type="file" accept="image/*" multiple required></div>
+    <div><label>Category</label><select id="category"><option>Baby Showers</option><option>Kiddies Decor</option><option>Birthdays</option><option>Wild Ones</option><option>Nude Balloon Setup</option><option>Balloon Garland</option><option>Weddings</option><option>Other Events</option></select></div>
+    <div class="full"><label>Caption</label><input id="caption" placeholder="e.g. Pink & nude baby shower setup"></div>
+    <div class="full"><button class="btn" type="submit">UPLOAD TO GALLERY</button></div>
+   </form>
+   <div id="adminList" class="admin-list"></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+  <div class="container footer-grid">
+    <div><div class="footer-logo">Leslally</div><p>We turn your ideas into beautiful memories with stunning decor for every occasion.</p><div class="social"><a href="#">f</a><a href="#">◎</a><a href="#">♪</a><a href="#">◉</a></div></div>
+    <div><h4>Quick Links</h4><a href="index.html">Home</a><br><a href="about.html">About Us</a><br><a href="services.html">Services</a><br><a href="gallery.html">Gallery</a><br><a href="contact.html">Contact</a></div>
+    <div><h4>Services</h4><p>Baby Showers<br>Kiddies Decor<br>Wild Ones<br>Nude Balloon Setup<br>Balloon Garlands<br>Weddings<br>Other Events</p></div>
+    <div><h4>Let's Plan Your Event</h4><p>Get in touch for a personalised quote.</p><a class="btn" href="contact.html">GET A QUOTE</a><p>📞 +27 68 278 0028<br>✉ Mulalonduvheni12@gmail.com<br>📍 8 Indonesia Crescent,Ext 8, Cosmo City, Johannesburg, South Africa</p></div>
+  </div>
+  <div class="container copyright">© 2026 Leslally Decor and Events Management. All Rights Reserved.</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

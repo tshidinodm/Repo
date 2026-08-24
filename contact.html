@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Contact Leslally Decor and Events Management for event decor and personalised quotes in Johannesburg, South Africa.">
+<title>Contact | Leslally Decor and Events Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="index.html">Leslally<small>DECOR</small></a>
+    <nav class="navlinks">
+      <a class="" href="index.html">HOME</a>
+      <a class="" href="about.html">ABOUT US</a>
+      <a class="" href="services.html">SERVICES</a>
+      <a class="" href="gallery.html">GALLERY</a>
+      <a class="active" href="contact.html">CONTACT</a>
+    </nav>
+    <a class="btn" href="contact.html">GET A QUOTE</a>
+    <button class="mobile" onclick="toggleMenu()">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="page-hero"><div class="container"><div class="eyebrow">CONTACT US</div><h1>Let's Plan Your Event</h1><p>Tell us what you're dreaming of and we'll help create a beautiful setup for your celebration.</p></div></section>
+<section>
+ <div class="container contact-grid">
+  <div class="contact-card">
+   <h3>Get In Touch</h3>
+   <p>📞 <strong>+27 68 278 0028</strong></p>
+   <p>✉ <strong>Mulalonduvheni12@gmail.com</strong></p>
+   <p>📍 Johannesburg, South Africa</p>
+   <p>We'd love to hear about your event, theme, date and decor ideas.</p>
+  </div>
+  <div class="contact-card">
+   <h3>Request a Quote</h3>
+   <form class="form-grid" onsubmit="sendQuote(event)">
+    <input id="qname" required placeholder="Your name">
+    <input id="qphone" required placeholder="Phone / WhatsApp">
+    <input id="qdate" type="date" required>
+    <select id="qtype"><option>Baby Shower</option><option>Kiddies Decor</option><option>Birthday</option><option>Wild Ones</option><option>Nude Balloon Setup</option><option>Balloon Garland</option><option>Wedding</option><option>Other Event</option></select>
+    <textarea id="qdetails" placeholder="Tell us about your event..."></textarea>
+    <button class="btn" type="submit">SEND ENQUIRY ON WHATSAPP</button>
+   </form>
+  </div>
+ </div>
+</section>
+<section class="quote"><div class="container"><h2>Make Your Event Simply Leslally</h2><p>Beautiful decor, thoughtful details and memorable moments.</p></div></section>
+</main>
+<footer>
+  <div class="container footer-grid">
+    <div><div class="footer-logo">Leslally</div><p>We turn your ideas into beautiful memories with stunning decor for every occasion.</p><div class="social"><a href="#">f</a><a href="#">◎</a><a href="#">♪</a><a href="#">◉</a></div></div>
+    <div><h4>Quick Links</h4><a href="index.html">Home</a><br><a href="about.html">About Us</a><br><a href="services.html">Services</a><br><a href="gallery.html">Gallery</a><br><a href="contact.html">Contact</a></div>
+    <div><h4>Services</h4><p>Baby Showers<br>Kiddies Decor<br>Wild Ones<br>Nude Balloon Setup<br>Balloon Garlands<br>Weddings<br>Other Events</p></div>
+    <div><h4>Let's Plan Your Event</h4><p>Get in touch for a personalised quote.</p><a class="btn" href="contact.html">GET A QUOTE</a><p>📞 +27 68 278 0028<br>✉ Mulalonduvheni12@gmail.com<br>📍 8 Indonesia Crescent,Ext 8, Cosmo City, Johannesburg, South Africa</p></div>
+  </div>
+  <div class="container copyright">© 2026 Leslally Decor and Events Management. All Rights Reserved.</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
