@@ -1,5 +1,5 @@
 
-const KEY="leslally_gallery_v1";
+const KEY="lavely_gallery_v1";
 const defaultItems=[
  {id:1,cat:"Baby Showers",caption:"Elegant baby shower setup",src:"hero-reference.png"},
  {id:2,cat:"Kiddies Decor",caption:"Colourful kiddies celebration",src:"hero-reference.png"},
@@ -35,30 +35,92 @@ function renderAdmin(){
 }
 function removeItem(id){items=items.filter(x=>x.id!==id);save();render()}
 const uploadForm=document.getElementById("uploadForm");
+
+function resizeImage(file,maxSize=1800,quality=0.82){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onerror=reject;
+  reader.onload=()=>{
+   const img=new Image();
+   img.onerror=reject;
+   img.onload=()=>{
+    let w=img.naturalWidth,h=img.naturalHeight;
+    if(Math.max(w,h)>maxSize){
+     if(w>=h){h=Math.round(h*maxSize/w);w=maxSize;}
+     else{w=Math.round(w*maxSize/h);h=maxSize;}
+    }
+    const canvas=document.createElement("canvas");
+    canvas.width=w;canvas.height=h;
+    const ctx=canvas.getContext("2d");
+    ctx.drawImage(img,0,0,w,h);
+    resolve(canvas.toDataURL("image/jpeg",quality));
+   };
+   img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
+}
+
 if(uploadForm){
  uploadForm.addEventListener("submit",async e=>{
   e.preventDefault();
-  const files=[...document.getElementById("photos").files];
+
+  const input=document.getElementById("photos");
+  const files=[...input.files];
   const cat=document.getElementById("category").value;
   const cap=document.getElementById("caption").value.trim();
-  for(const file of files){
-   const src=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});
-   items.unshift({id:Date.now()+Math.random(),cat,caption:cap||file.name,src});
+
+  if(!files.length){
+   alert("Please select at least one photo.");
+   return;
   }
-  save();e.target.reset();render();alert("Photo(s) added to the gallery.");
+
+  const button=uploadForm.querySelector('button[type="submit"]');
+  if(button){button.disabled=true;button.textContent="UPLOADING...";}
+
+  try{
+   for(const file of files){
+    if(!file.type.startsWith("image/")) continue;
+
+    const src=await resizeImage(file);
+    items.unshift({
+     id:Date.now()+Math.random(),
+     cat,
+     caption:cap||file.name,
+     src
+    });
+   }
+
+   try{
+    save();
+   }catch(err){
+    console.error(err);
+    alert("The photo could not be saved because the browser storage is full. Try fewer photos at a time or smaller images.");
+    return;
+   }
+
+   e.target.reset();
+   render();
+   alert("Photo(s) added to the gallery.");
+  }catch(err){
+   console.error(err);
+   alert("The photo could not be processed. Please try another image.");
+  }finally{
+   if(button){button.disabled=false;button.textContent="UPLOAD TO GALLERY";}
+  }
  });
 }
 function unlockAdmin(){
  const pw=prompt("Owner password:");
- if(pw==="Leslally2026"){
+ if(pw==="Lavely2026"){
   const panel=document.getElementById("adminPanel");
   if(panel){panel.style.display="block";panel.scrollIntoView({behavior:"smooth"});}
  }else if(pw!==null)alert("Incorrect password.");
 }
 function sendQuote(e){
  e.preventDefault();
- const text=`Hi Leslally Decor and Events Management, my name is ${document.getElementById("qname").value}. I would like a quote for a ${document.getElementById("qtype").value} on ${document.getElementById("qdate").value}. ${document.getElementById("qdetails").value}`;
- window.open("https://wa.me/27601234567?text="+encodeURIComponent(text),"_blank");
+ const text=`Hi Lavely Decor and Events Management, my name is ${document.getElementById("qname").value}. I would like a quote for a ${document.getElementById("qtype").value} on ${document.getElementById("qdate").value}. ${document.getElementById("qdetails").value}`;
+ window.open("https://wa.me/27682780028?text="+encodeURIComponent(text),"_blank");
 }
 render();
 document.addEventListener("keydown",e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="l")unlockAdmin()});
